@@ -1,8 +1,8 @@
-# Advent of Code 2023
+# Advent of Code 
 
 ## Overview
 
-Welcome to Advent of Code 2023! This repository contains my solutions to the programming puzzles provided by Eric Wastl.
+Welcome to Advent of Code. This repository contains my solutions to the programming puzzles provided by Eric Wastl.
 
 ## About Advent of Code
 
@@ -29,3 +29,6 @@ If you enjoy Advent of Code and would like to support it, you can:
 - Verify you have the complete puzzle input.
 - Seek help from friends, the subreddit, or revisit the puzzle later.
 
+
+### Utils
+I've created utilities in [aoctools](./aoctools/) and [scrips](./scripts/) to make life easier for me. 
