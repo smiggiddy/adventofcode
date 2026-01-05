@@ -8,12 +8,13 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/smiggiddy/adventofcode/aoctools"
+	"github.com/smiggiddy/2025-aoc/aoctools"
 )
 
 type battery struct {
-	x, y, z   int
-	inCircuit bool
+	// x, y, z   int
+	xyz string
+	c   *circuit
 }
 
 type circuit struct {
@@ -26,9 +27,12 @@ type comparisons struct {
 }
 
 func getDistance(b1, b2 battery) int {
-	x := float64((b1.x - b2.x) * (b1.x - b2.x))
-	y := float64((b1.y - b2.y) * (b1.y - b2.y))
-	z := float64((b1.z - b2.z) * (b1.z - b2.z))
+	b1x, b1y, b1z := splitString(b1.xyz)
+	b2x, b2y, b2z := splitString(b2.xyz)
+
+	x := float64((b1x - b2x) * (b1x - b2x))
+	y := float64((b1y - b2y) * (b1y - b2y))
+	z := float64((b1z - b2z) * (b1z - b2z))
 
 	distance := math.Sqrt(x + y + z)
 
@@ -36,23 +40,44 @@ func getDistance(b1, b2 battery) int {
 
 }
 
+func splitString(s string) (int, int, int) {
+	str := strings.TrimSpace(s)
+	l := strings.Split(str, ",")
+	x, _ := strconv.Atoi(l[0])
+	y, _ := strconv.Atoi(l[1])
+	z, _ := strconv.Atoi(l[2])
+
+	return x, y, z
+
+}
+
 func getBatts(d string) (batts []battery) {
 	lines := strings.SplitSeq(d, "\n")
 
 	for l := range lines {
-		str := strings.TrimSpace(l)
-		s := strings.Split(str, ",")
-		x, _ := strconv.Atoi(s[0])
-		y, _ := strconv.Atoi(s[1])
-		z, _ := strconv.Atoi(s[2])
 		batt := battery{
-			x: x,
-			y: y,
-			z: z,
+			xyz: l,
 		}
 		batts = append(batts, batt)
 	}
 	return
+
+}
+
+func addToCircuit(batts comparisons) circuit {
+
+	b1 := &batts.b1.c
+	b2 := &batts.b2.c
+
+	if b1 == nil {
+		d.batteries = append(d.batteries, batts.b1)
+		batts.b1.inCircuit = true
+	}
+
+	if b2 == nil {
+		d.batteries = append(d.batteries, batts.b2)
+		batts.b2.inCircuit = true
+	}
 
 }
 
@@ -91,6 +116,12 @@ func main() {
 	slices.SortFunc(distances, func(a, b comparisons) int {
 		return cmp.Compare(a.distance, b.distance)
 	})
-	fmt.Println(distances)
+	count := 0
+	circuits := make([]circuit)
+
+	for i := range distances {
+		addToCircuit(distances[i])
+	}
+	fmt.Println(circuitOne)
 
 }
