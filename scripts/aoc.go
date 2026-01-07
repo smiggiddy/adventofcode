@@ -10,7 +10,7 @@ import (
 
 func main() {
 	setupCmd := flag.NewFlagSet("setup", flag.ExitOnError)
-	setupDay := setupCmd.String("day", "", "Creates a dir and starter files at pwd")
+	setupDay := setupCmd.String("path", "", "Creates a dir and starter files at pwd")
 
 	var outputFile, printFile bool
 	getInputCmd := flag.NewFlagSet("getinput", flag.ExitOnError)
@@ -54,7 +54,7 @@ func main() {
 
 			if outputFile {
 				dayString := aoctools.FormatDayString(*getInputDay)
-				filePath := fmt.Sprintf("day%s/input.txt", dayString)
+				filePath := fmt.Sprintf("%v/day%s/input.txt", *getInputYear, dayString)
 
 				err = os.WriteFile(filePath, input, 0644)
 				if err != nil {
